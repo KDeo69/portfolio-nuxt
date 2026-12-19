@@ -1,11 +1,3 @@
-<script setup lang="ts">
-import { useHead } from '#imports'
-
-useHead({
-  title: 'Kristoffer | Web Portfolio',
-})
-</script>
-
 <template>
   <div>
     <NuxtRouteAnnouncer />

@@ -12,6 +12,7 @@ defineProps<{
       </NuxtLink>
 
       <div class="desktop-links">
+        <NuxtLink to="/">Home</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
         <NuxtLink to="/certifications">Certifications</NuxtLink>
         <NuxtLink to="/techstack">Techstack</NuxtLink>
@@ -24,6 +25,7 @@ defineProps<{
           <span />
         </summary>
         <div class="mobile-links">
+          <NuxtLink to="/">Home</NuxtLink>
           <NuxtLink to="/about">About</NuxtLink>
           <NuxtLink to="/certifications">Certifications</NuxtLink>
           <NuxtLink to="/techstack">Techstack</NuxtLink>
