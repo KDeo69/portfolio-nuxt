@@ -9,22 +9,16 @@ import javaLogo from '../images/java.png'
 import javascriptLogo from '../images/javascript.png'
 import postgresqlLogo from '../images/postgresql.png'
 
-const technologyRows = [
-  [
-    { name: 'HTML', image: htmlLogo },
-    { name: 'CSS', image: cssLogo },
-    { name: 'JavaScript', image: javascriptLogo },
-  ],
-  [
-    { name: 'C', image: cLogo },
-    { name: 'Java', image: javaLogo },
-    { name: 'PostgreSQL', image: postgresqlLogo },
-  ],
-  [
-    { name: 'Git', image: gitLogo },
-    { name: 'GitHub', image: githubLogo },
-    { name: 'Android Studio', image: androidStudioLogo },
-  ],
+const technologies = [
+  { name: 'HTML', image: htmlLogo },
+  { name: 'CSS', image: cssLogo },
+  { name: 'JavaScript', image: javascriptLogo },
+  { name: 'C', image: cLogo },
+  { name: 'Java', image: javaLogo },
+  { name: 'PostgreSQL', image: postgresqlLogo },
+  { name: 'Git', image: gitLogo },
+  { name: 'GitHub', image: githubLogo },
+  { name: 'Android Studio', image: androidStudioLogo },
 ]
 </script>
 
@@ -33,25 +27,19 @@ const technologyRows = [
     <SiteNavigation page-title="TECHSTACK" />
 
     <section class="techstack-layout" aria-label="Tech stack">
-      <div
-        v-for="(row, rowIndex) in technologyRows"
-        :key="rowIndex"
-        class="techstack-grid"
-      >
-        <article v-for="technology in row" :key="technology.name" class="techstack-card">
-          <img
-            class="techstack-logo"
-            :class="{
-              'techstack-logo-css': technology.name === 'CSS',
-              'techstack-logo-small': ['C', 'Git', 'GitHub', 'PostgreSQL'].includes(technology.name),
-              'techstack-logo-android-studio': technology.name === 'Android Studio',
-            }"
-            :src="technology.image"
-            :alt="`${technology.name} logo`"
-          >
-          <h2>{{ technology.name }}</h2>
-        </article>
-      </div>
+      <article v-for="technology in technologies" :key="technology.name" class="techstack-card">
+        <img
+          class="techstack-logo"
+          :class="{
+            'techstack-logo-css': technology.name === 'CSS',
+            'techstack-logo-small': ['C', 'Git', 'GitHub', 'PostgreSQL'].includes(technology.name),
+            'techstack-logo-android-studio': technology.name === 'Android Studio',
+          }"
+          :src="technology.image"
+          :alt="`${technology.name} logo`"
+        >
+        <h2>{{ technology.name }}</h2>
+      </article>
     </section>
   </main>
 </template>

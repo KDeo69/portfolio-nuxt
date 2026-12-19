@@ -192,13 +192,13 @@ body {
   border-radius: 24px;
   background: #5e729c;
   color: #fff;
-  font-size: 20px;
+  font-size: clamp(18px, calc(16px + 0.5vw), 26px);
   line-height: 1.85;
 }
 
 .about-panel h1 {
   margin: 0 0 26px;
-  font-size: clamp(40px, 5vw, 54px);
+  font-size: clamp(36px, calc(30px + 2vw), 64px);
 }
 
 .about-panel p {
@@ -211,22 +211,26 @@ body {
 
 .certgrid {
   display: grid;
-  width: min(100% - 40px, 1000px);
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 28px;
-  margin: 64px auto;
+  width: min(100% - 40px, 960px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: clamp(36px, 6vh, 64px) auto;
 }
 
 .certificate-card {
-  display: flex;
+  display: grid;
   min-width: 0;
-  flex-direction: column;
+  aspect-ratio: 1;
+  grid-template-rows: auto minmax(0, 1fr);
   align-items: center;
   gap: 14px;
   padding: 18px;
+  border: 0;
   border-radius: 12px;
   background: #5e729c;
   color: #fff;
+  cursor: pointer;
+  font: inherit;
   text-align: center;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease;
@@ -253,34 +257,111 @@ body {
 .certificate-card img {
   display: block;
   width: 100%;
-  height: 190px;
+  height: 100%;
+  min-height: 0;
   object-fit: contain;
 }
 
-.techstack-layout {
-  display: flex;
-  width: min(100% - 24px, 1200px);
-  min-height: calc(100vh - 68px);
-  flex-direction: column;
-  gap: 10px;
-  margin: 0 auto;
-  padding: 10px 0;
+.certificate-dialog {
+  width: min(100% - 32px, 480px);
+  max-width: none;
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
 }
 
-.techstack-grid {
+.certificate-dialog::backdrop {
+  background: rgb(13 20 34 / 68%);
+  backdrop-filter: blur(3px);
+}
+
+.certificate-popup-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  color: #202a3c;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 24%);
+}
+
+.certificate-popup-figure {
+  margin: 0;
+  padding: 40px 40px 0;
+}
+
+.certificate-popup-figure img {
+  display: block;
+  width: 100%;
+  max-height: min(60vh, 500px);
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.certificate-popup-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 32px 32px;
+  text-align: center;
+}
+
+.certificate-popup-body h2 {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 26px);
+}
+
+.certificate-popup-redirect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: #5e729c;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.certificate-popup-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
   display: grid;
-  flex: 1;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: #202a3c;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.techstack-layout {
+  display: grid;
+  width: min(100% - 24px, 1200px);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  margin: 0 auto;
+  padding: 12px 0;
 }
 
 .techstack-card {
   display: flex;
   min-width: 0;
+  aspect-ratio: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
+  min-height: 0;
   overflow: hidden;
   padding: 8px;
   border-radius: 12px;
@@ -289,7 +370,7 @@ body {
 
 .techstack-logo {
   display: block;
-  width: min(100%, 270px);
+  width: min(80%, 270px);
   aspect-ratio: 1;
   border-radius: 8px;
   object-fit: contain;
@@ -310,8 +391,23 @@ body {
 
 .techstack-card h2 {
   margin: 8px 0 0;
+  position: relative;
+  z-index: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #5e729c;
   color: #fff;
-  font-size: 18px;
+  font-size: clamp(14px, 1.5vw, 18px);
+}
+
+@media (max-width: 1100px) {
+  .techstack-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .techstack-logo-css {
+    transform: scale(1.2);
+  }
 }
 
 @media (max-width: 640px) {
@@ -389,26 +485,21 @@ body {
     margin: 36px auto;
     padding: 24px;
     border-radius: 18px;
-    font-size: 17px;
+    font-size: clamp(17px, calc(14px + 1vw), 20px);
   }
 
   .about-panel h1 {
-    font-size: 36px;
+    font-size: clamp(32px, 8vw, 42px);
   }
 
   .certgrid {
+    width: min(100% - 40px, 460px);
     grid-template-columns: 1fr;
     gap: 18px;
     margin: 36px auto;
   }
 
-  .techstack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
   .techstack-card {
-    min-height: 135px;
     padding: 8px;
   }
 
