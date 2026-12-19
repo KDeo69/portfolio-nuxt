@@ -3,6 +3,14 @@
     <SiteNavigation page-title="HOME" />
 
     <section class="home-hero">
+      <div class="home-portrait-wrap">
+        <div class="avatar">
+          <div class="w-60 rounded-full">
+            <img src="/images/deocarezaportfoliopic.png" alt="Kristoffer Deocareza">
+          </div>
+        </div>
+      </div>
+
       <div class="home-copy">
         <h1>Hi, I'm Kristoffer Deocareza.</h1>
         <p class="home-description">
@@ -29,14 +37,6 @@
           >
             <img src="/images/smallgithubbuttonpic.png" alt="">
           </a>
-        </div>
-      </div>
-
-      <div class="home-portrait-wrap">
-        <div class="avatar">
-          <div class="w-60 rounded-full">
-            <img src="/images/deocarezaportfoliopic.png" alt="Kristoffer Deocareza">
-          </div>
         </div>
       </div>
     </section>

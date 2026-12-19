@@ -63,18 +63,23 @@ body {
 }
 
 .home-hero {
-  display: grid;
+  display: flex;
   width: min(100% - 40px, 1080px);
   min-height: calc(100vh - 68px);
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  flex-direction: column;
   align-items: center;
-  gap: clamp(36px, 7vw, 92px);
+  justify-content: center;
+  gap: 28px;
   margin: 0 auto;
   padding: 48px 0;
+  text-align: center;
 }
 
 .home-copy {
-  max-width: 540px;
+  display: flex;
+  width: min(100%, 700px);
+  flex-direction: column;
+  align-items: center;
 }
 
 .home-eyebrow {
@@ -95,7 +100,7 @@ body {
 
 .home-description {
   max-width: 500px;
-  margin: 22px 0 26px;
+  margin: 22px auto 26px;
   color: #172033;
   font-size: 17px;
   line-height: 1.75;
@@ -103,6 +108,7 @@ body {
 
 .home-social-links {
   display: flex;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -328,8 +334,7 @@ body {
 
   .home-hero {
     min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
     padding: 56px 0 40px;
   }
 
