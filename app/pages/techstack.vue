@@ -1,3 +1,46 @@
+<script setup lang="ts">
+import cLogo from '../images/c.png'
+import cssLogo from '../images/css.png'
+import gitLogo from '../images/git.png'
+import githubLogo from '../images/github.png'
+import htmlLogo from '../images/html.png'
+import javaLogo from '../images/java.png'
+import javascriptLogo from '../images/javascript.png'
+import postgresqlLogo from '../images/postgresql.png'
+
+const technologyRows = [
+  [
+    { name: 'HTML', image: htmlLogo },
+    { name: 'CSS', image: cssLogo },
+    { name: 'JavaScript', image: javascriptLogo },
+  ],
+  [
+    { name: 'C', image: cLogo },
+    { name: 'Java', image: javaLogo },
+    { name: 'PostgreSQL', image: postgresqlLogo },
+  ],
+  [
+    { name: 'Git', image: gitLogo },
+    { name: 'GitHub', image: githubLogo },
+  ],
+]
+</script>
+
 <template>
-  <SiteNavigation page-title="TECHSTACK" />
+  <main>
+    <SiteNavigation page-title="TECHSTACK" />
+
+    <section class="techstack-layout" aria-label="Tech stack">
+      <div
+        v-for="(row, rowIndex) in technologyRows"
+        :key="rowIndex"
+        class="techstack-grid"
+      >
+        <article v-for="technology in row" :key="technology.name" class="techstack-card">
+          <img class="techstack-logo" :src="technology.image" :alt="`${technology.name} logo`">
+          <h2>{{ technology.name }}</h2>
+        </article>
+      </div>
+    </section>
+  </main>
 </template>
