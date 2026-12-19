@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import androidStudioLogo from '../images/androidstudio.png'
 import cLogo from '../images/c.png'
 import cssLogo from '../images/css.png'
 import gitLogo from '../images/git.png'
@@ -22,6 +23,7 @@ const technologyRows = [
   [
     { name: 'Git', image: gitLogo },
     { name: 'GitHub', image: githubLogo },
+    { name: 'Android Studio', image: androidStudioLogo },
   ],
 ]
 </script>
@@ -37,7 +39,16 @@ const technologyRows = [
         class="techstack-grid"
       >
         <article v-for="technology in row" :key="technology.name" class="techstack-card">
-          <img class="techstack-logo" :src="technology.image" :alt="`${technology.name} logo`">
+          <img
+            class="techstack-logo"
+            :class="{
+              'techstack-logo-css': technology.name === 'CSS',
+              'techstack-logo-small': ['C', 'Git', 'GitHub', 'PostgreSQL'].includes(technology.name),
+              'techstack-logo-android-studio': technology.name === 'Android Studio',
+            }"
+            :src="technology.image"
+            :alt="`${technology.name} logo`"
+          >
           <h2>{{ technology.name }}</h2>
         </article>
       </div>

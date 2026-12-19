@@ -4,7 +4,6 @@
 
     <section class="home-hero">
       <div class="home-copy">
-        <p class="home-eyebrow">Web Portfolio</p>
         <h1>Hi, I'm Kristoffer Deocareza.</h1>
         <p class="home-description">
             An aspiring backend developer
@@ -18,10 +17,7 @@
             aria-label="JobStreet profile"
             title="JobStreet"
           >
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <rect x="3" y="7" width="18" height="14" rx="2" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" />
-            </svg>
+            <img src="/images/smalljobstreetbuttonpic.png" alt="">
           </a>
           <a
             class="btn btn-square"
@@ -31,9 +27,7 @@
             aria-label="GitHub profile"
             title="GitHub"
           >
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14" />
-            </svg>
+            <img src="/images/smallgithubbuttonpic.png" alt="">
           </a>
         </div>
       </div>

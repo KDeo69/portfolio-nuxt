@@ -64,23 +64,23 @@ body {
 
 .home-hero {
   display: grid;
-  width: min(100% - 40px, 1200px);
+  width: min(100% - 40px, 1080px);
   min-height: calc(100vh - 68px);
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
   align-items: center;
-  gap: clamp(48px, 8vw, 112px);
+  gap: clamp(36px, 7vw, 92px);
   margin: 0 auto;
-  padding: 56px 0;
+  padding: 48px 0;
 }
 
 .home-copy {
-  max-width: 650px;
+  max-width: 540px;
 }
 
 .home-eyebrow {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   color: #fff;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -89,16 +89,16 @@ body {
 .home-copy h1 {
   margin: 0;
   color: #fff;
-  font-size: clamp(48px, 6vw, 76px);
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1.12;
 }
 
 .home-description {
-  max-width: 600px;
-  margin: 28px 0 32px;
+  max-width: 500px;
+  margin: 22px 0 26px;
   color: #172033;
-  font-size: 20px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.75;
 }
 
 .home-social-links {
@@ -128,9 +128,11 @@ body {
   outline-offset: 3px;
 }
 
-.btn.btn-square svg {
-  width: 1.2em;
-  height: 1.2em;
+.btn.btn-square img {
+  display: block;
+  width: 1.6em;
+  height: 1.6em;
+  object-fit: contain;
 }
 
 .home-about-link {
@@ -160,7 +162,7 @@ body {
 }
 
 .home-portrait-wrap .w-60 {
-  width: min(36vh, 85vw, 400px);
+  width: min(30vh, 80vw, 320px);
   aspect-ratio: 1;
 }
 
@@ -251,19 +253,19 @@ body {
 
 .techstack-layout {
   display: flex;
-  width: min(100% - 40px, 1000px);
+  width: min(100% - 24px, 1200px);
   min-height: calc(100vh - 68px);
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   margin: 0 auto;
-  padding: 18px 0;
+  padding: 10px 0;
 }
 
 .techstack-grid {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 12px;
 }
 
 .techstack-card {
@@ -273,39 +275,37 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 150px;
-  padding: 14px;
+  overflow: hidden;
+  padding: 8px;
   border-radius: 12px;
   background: #5e729c;
 }
 
 .techstack-logo {
   display: block;
-  width: min(100%, 150px);
+  width: min(100%, 270px);
   aspect-ratio: 1;
   border-radius: 8px;
   object-fit: contain;
+  transform: scale(0.95);
+}
+
+.techstack-logo-css {
+  transform: scale(1.50);
+}
+
+.techstack-logo-small {
+  transform: scale(0.855);
+}
+
+.techstack-logo-android-studio {
+  transform: scale(1.14);
 }
 
 .techstack-card h2 {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: #fff;
-  font-size: 16px;
-}
-
-.techstack-grid:last-child {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.techstack-grid:last-child .techstack-card {
-  grid-column: span 2;
-}
-
-.techstack-grid:last-child .techstack-card:first-child {
-  grid-column: 2 / span 2;
-}
-
-.techstack-grid:last-child .techstack-card:last-child {
-  grid-column: 4 / span 2;
+  font-size: 18px;
 }
 
 @media (max-width: 640px) {
@@ -334,11 +334,11 @@ body {
   }
 
   .home-copy h1 {
-    font-size: clamp(42px, 11vw, 56px);
+    font-size: clamp(36px, 10vw, 48px);
   }
 
   .home-description {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .mobile-menu summary {
@@ -399,21 +399,12 @@ body {
 
   .techstack-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
   .techstack-card {
     min-height: 135px;
-    padding: 10px;
+    padding: 8px;
   }
 
-  .techstack-grid:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .techstack-grid:last-child .techstack-card,
-  .techstack-grid:last-child .techstack-card:first-child,
-  .techstack-grid:last-child .techstack-card:last-child {
-    grid-column: auto;
-  }
 }
