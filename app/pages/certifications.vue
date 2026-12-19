@@ -92,7 +92,7 @@ function closeCertificate() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Redirect
+            Check out
           </a>
         </div>
       </article>
