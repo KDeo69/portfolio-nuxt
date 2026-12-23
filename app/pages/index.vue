@@ -1,3 +1,15 @@
+<script setup lang="ts">
+useHead({
+  title: 'Kristoffer Deocareza | Aspiring Backend Developer',
+})
+
+useSeoMeta({
+  description: 'Explore Kristoffer Deocareza\'s portfolio.',
+  ogTitle: 'Kristoffer Deocareza | Portfolio',
+  ogDescription: 'Discover the portfolio of Kristoffer Deocareza, an aspiring backend developer.',
+})
+</script>
+
 <template>
   <main>
     <SiteNavigation page-title="HOME" />

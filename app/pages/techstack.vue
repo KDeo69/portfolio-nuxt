@@ -20,6 +20,16 @@ const technologies = [
   { name: 'GitHub', image: githubLogo },
   { name: 'Android Studio', image: androidStudioLogo },
 ]
+
+useHead({
+  title: 'Kristoffer Deocareza | Tech Stack',
+})
+
+useSeoMeta({
+  description: 'Browse the programming languages, tools, and technologies in Kristoffer Deocareza\'s tech stack.',
+  ogTitle: 'Kristoffer Deocareza | Tech Stack',
+  ogDescription: 'Discover the languages and developer tools Kristoffer Deocareza works with.',
+})
 </script>
 
 <template>

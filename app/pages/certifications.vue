@@ -27,6 +27,16 @@ type Certificate = (typeof certificates)[number]
 const selectedCertificate = ref<Certificate | null>(null)
 const certificateDialog = ref<HTMLDialogElement | null>(null)
 
+useHead({
+  title: 'Kristoffer Deocareza | Certifications',
+})
+
+useSeoMeta({
+  description: 'View Kristoffer Deocareza\'s certifications in Python, networking, and Microsoft Office.',
+  ogTitle: 'Kristoffer Deocareza | Certifications',
+  ogDescription: 'Certifications earned by Kristoffer Deocareza.',
+})
+
 async function openCertificate(certificate: Certificate) {
   selectedCertificate.value = certificate
   await nextTick()
