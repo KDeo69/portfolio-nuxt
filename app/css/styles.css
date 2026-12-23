@@ -1,3 +1,27 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: portfolio --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "portfolio";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-primary: #2c65b4;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5e729c;
+  --color-secondary-content: #ffffff;
+  --color-base-100: #ffffff;
+  --color-base-200: #7791ca;
+  --color-base-300: #5d729e;
+  --color-base-content: #172033;
+  --radius-box: 1.5rem;
+  --radius-field: 0.5rem;
+  --radius-selector: 0.5rem;
+}
+
 html,
 body {
   min-height: 100%;
@@ -15,8 +39,6 @@ body {
 .site-navbar {
   position: relative;
   z-index: 1;
-  background: #5d729e;
-  box-shadow: 0 2px 8px rgb(25 42 70 / 18%);
 }
 
 .site-nav-inner {
@@ -112,35 +134,6 @@ body {
   gap: 12px;
 }
 
-.btn.btn-square {
-  display: inline-grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 8px;
-  background: #2c65b4;
-  color: #fff;
-  transition: background 160ms ease, transform 160ms ease;
-}
-
-.btn.btn-square:hover {
-  transform: translateY(-2px);
-  background: #24589f;
-}
-
-.btn.btn-square:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
-.btn.btn-square img {
-  display: block;
-  width: 1.6em;
-  height: 1.6em;
-  object-fit: contain;
-}
-
 .home-about-link {
   display: inline-flex;
   align-items: center;
@@ -162,36 +155,10 @@ body {
   justify-content: center;
 }
 
-.home-portrait-wrap .avatar {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.home-portrait-wrap .w-60 {
-  width: min(30vh, 80vw, 320px);
-  aspect-ratio: 1;
-}
-
-.home-portrait-wrap .rounded-full {
-  overflow: hidden;
-  border-radius: 9999px;
-}
-
-.home-portrait-wrap img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .about-panel {
   width: min(82%, 1100px);
   min-height: 58vh;
   margin: 72px auto;
-  padding: 48px 56px;
-  border-radius: 24px;
-  background: #5e729c;
-  color: #fff;
   font-size: clamp(18px, calc(16px + 0.5vw), 26px);
   line-height: 1.85;
 }
@@ -226,19 +193,11 @@ body {
   gap: 14px;
   padding: 18px;
   border: 0;
-  border-radius: 12px;
-  background: #5e729c;
-  color: #fff;
   cursor: pointer;
   font: inherit;
   text-align: center;
   text-decoration: none;
   transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.certificate-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgb(25 42 70 / 20%);
 }
 
 .certificate-card:focus-visible,
@@ -282,15 +241,10 @@ body {
 .certificate-popup-card {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: #fff;
-  color: #202a3c;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 24%);
 }
 
 .certificate-popup-figure {
   margin: 0;
-  padding: 40px 40px 0;
 }
 
 .certificate-popup-figure img {
@@ -301,48 +255,11 @@ body {
   object-fit: contain;
 }
 
-.certificate-popup-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 24px 32px 32px;
-  text-align: center;
-}
-
-.certificate-popup-body h2 {
-  margin: 0;
-  font-size: clamp(20px, 5vw, 26px);
-}
-
-.certificate-popup-redirect {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 22px;
-  border-radius: 8px;
-  background: #5e729c;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
 .certificate-popup-close {
   position: absolute;
   z-index: 1;
   top: 12px;
   right: 12px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 92%);
-  color: #202a3c;
-  cursor: pointer;
-  font-size: 26px;
-  line-height: 1;
 }
 
 .techstack-layout {
@@ -364,8 +281,6 @@ body {
   min-height: 0;
   overflow: hidden;
   padding: 8px;
-  border-radius: 12px;
-  background: #5e729c;
 }
 
 .techstack-logo {
@@ -470,21 +385,12 @@ body {
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-    display: flex;
-    min-width: 190px;
-    flex-direction: column;
-    padding: 8px;
-    border-radius: 8px;
-    background: #5d729e;
-    box-shadow: 0 8px 18px rgb(25 42 70 / 22%);
   }
 
   .about-panel {
     width: calc(100% - 32px);
     min-height: auto;
     margin: 36px auto;
-    padding: 24px;
-    border-radius: 18px;
     font-size: clamp(17px, calc(14px + 1vw), 20px);
   }
 

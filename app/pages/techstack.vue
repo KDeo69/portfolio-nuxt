@@ -37,7 +37,11 @@ useSeoMeta({
     <SiteNavigation page-title="TECHSTACK" />
 
     <section class="techstack-layout" aria-label="Tech stack">
-      <article v-for="technology in technologies" :key="technology.name" class="techstack-card">
+      <article
+        v-for="technology in technologies"
+        :key="technology.name"
+        class="techstack-card card bg-secondary text-secondary-content shadow-sm"
+      >
         <img
           class="techstack-logo"
           :class="{

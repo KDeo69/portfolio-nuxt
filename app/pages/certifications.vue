@@ -63,7 +63,7 @@ function closeCertificate() {
       <button
         v-for="certificate in certificates"
         :key="certificate.name"
-        class="certificate-card"
+        class="certificate-card card bg-secondary text-secondary-content shadow-sm transition-transform hover:-translate-y-1 hover:shadow-lg"
         type="button"
         @click="openCertificate(certificate)"
       >
@@ -79,25 +79,27 @@ function closeCertificate() {
       @click="closeOnBackdrop"
       @close="selectedCertificate = null"
     >
-      <article v-if="selectedCertificate" class="certificate-popup-card">
+      <article v-if="selectedCertificate" class="certificate-popup-card card w-full bg-base-100 shadow-sm">
         <button
-          class="certificate-popup-close"
+          class="certificate-popup-close btn btn-circle btn-ghost"
           type="button"
           aria-label="Close certificate"
           @click="closeCertificate"
         >
           &times;
         </button>
-        <figure class="certificate-popup-figure">
+        <figure class="certificate-popup-figure px-10 pt-10">
           <img
             :src="selectedCertificate.image"
             :alt="`${selectedCertificate.name} certificate`"
           >
         </figure>
-        <div class="certificate-popup-body">
-          <h2 id="certificate-dialog-title">{{ selectedCertificate.name }}</h2>
+        <div class="certificate-popup-body card-body items-center text-center">
+          <h2 id="certificate-dialog-title" class="card-title justify-center">
+            {{ selectedCertificate.name }}
+          </h2>
           <a
-            class="certificate-popup-redirect"
+            class="certificate-popup-redirect btn btn-primary"
             :href="selectedCertificate.link"
             target="_blank"
             rel="noopener noreferrer"
