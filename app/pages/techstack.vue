@@ -37,23 +37,12 @@ useSeoMeta({
     <SiteNavigation page-title="TECHSTACK" />
 
     <section class="techstack-layout" aria-label="Tech stack">
-      <article
+      <TechStackCard
         v-for="technology in technologies"
         :key="technology.name"
-        class="techstack-card card bg-secondary text-secondary-content shadow-sm"
-      >
-        <img
-          class="techstack-logo"
-          :class="{
-            'techstack-logo-css': technology.name === 'CSS',
-            'techstack-logo-small': ['C', 'Git', 'GitHub', 'PostgreSQL'].includes(technology.name),
-            'techstack-logo-android-studio': technology.name === 'Android Studio',
-          }"
-          :src="technology.image"
-          :alt="`${technology.name} logo`"
-        >
-        <h2>{{ technology.name }}</h2>
-      </article>
+        :name="technology.name"
+        :image="technology.image"
+      />
     </section>
   </main>
 </template>
