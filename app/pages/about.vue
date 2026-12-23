@@ -17,12 +17,12 @@ useSeoMeta({
     <section class="about-panel card bg-secondary text-secondary-content shadow-xl">
       <div class="card-body px-6 py-6 md:px-14 md:py-12">
         <h1>About</h1>
-        <p class="text-pretty">
+        <p>
           I am a curious and eager learner. I am willing to explore new knowledge and improve my
           skills about things that can help me grow and achieve my dreams. I also like to cook,
           play video games, and watch romcom animes.
         </p>
-        <p class="text-pretty">
+        <p>
           One of my biggest aspirations is to become a successful full-stack developer. I want to
           master both front-end and back-end development so I can create complete and meaningful
           projects that people can use and appreciate as a developer, but so far I can only handle

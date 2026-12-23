@@ -7,9 +7,9 @@ defineProps<{
 <template>
   <header class="site-navbar navbar bg-secondary text-secondary-content shadow-md">
     <nav class="site-nav-inner" aria-label="Main navigation">
-      <NuxtLink class="home-link btn btn-ghost" to="/">
+      <span class="home-link">
         <strong>{{ pageTitle }} | Kristoffer Deocareza</strong>
-      </NuxtLink>
+      </span>
 
       <ul class="desktop-links menu menu-horizontal">
         <li><NuxtLink to="/">Home</NuxtLink></li>
